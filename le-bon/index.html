@@ -2,6 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<script>/* Adresse tapée sans la barre finale : on la rétablit, sinon styles et scripts sont cherchés au mauvais endroit */
+if(/\/[^\/.]+$/.test(location.pathname))location.replace(location.pathname+'/'+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Le bon, démonstration de site animé en 3D | Studio Bonsite</title>
 <meta name="description" content="Un carnet de devis en 3D qui s’écrit, se tamponne et se déchire au fil de la page. Une démonstration de ce que Studio Bonsite sait créer.">
