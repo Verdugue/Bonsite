@@ -1,0 +1,30 @@
+/* Studio bonsite, univers « bon » : polices et variables de marque.
+   Polices sous licence SIL OFL 1.1, voir fonts/LICENCE-*.txt */
+@font-face{font-family:"Archivo";src:url("fonts/archivo-latin-standard-normal.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-style:normal;font-display:swap}
+@font-face{font-family:"Playwrite FR Moderne";src:url("fonts/playwrite-fr-moderne-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+:root{
+  --canari:#F6D93F;
+  --rose:#F5B3C4;
+  --papier:#F5F7F8;
+  --carbone:#1D2A7A;
+  --stylo:#12163A;
+  --tampon:#B3182A;
+  --police-titre:"Archivo","Arial Black",sans-serif;
+  --police-texte:"Archivo",Arial,sans-serif;
+  --police-stylo:"Playwrite FR Moderne","Segoe Script",cursive;
+  --titre-graisse:830;
+  --titre-largeur:118%;
+  --libelle-largeur:78%;
+  --t-geant:clamp(3.4rem,13vw,13rem);
+  --t-1:clamp(2.4rem,6.4vw,6rem);
+  --t-2:clamp(1.9rem,3.8vw,3.4rem);
+  --t-3:clamp(1.25rem,1.9vw,1.6rem);
+  --t-texte:clamp(1.06rem,1.15vw,1.2rem);
+  --t-petit:.95rem;
+  --interligne-titre:.96;
+  --interligne-texte:1.5;
+  --ease-frappe:cubic-bezier(.7,0,.9,.3);
+  --ease-papier:cubic-bezier(.2,.8,.2,1);
+  --duree-frappe:160ms;
+  --duree-papier:600ms;
+}
