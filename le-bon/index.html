@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le bon, démonstration de site animé en 3D | Studio Bonsite</title>
+<meta name="description" content="Un carnet de devis en 3D qui s’écrit, se tamponne et se déchire au fil de la page. Une démonstration de ce que Studio Bonsite sait créer.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F6D93F">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Le bon, démonstration de site animé en 3D">
+<meta property="og:url" content="https://www.studiobon.site/le-bon/">
+<link rel="canonical" href="https://www.studiobon.site/le-bon/">
+<meta property="og:description" content="Un carnet de devis en 3D qui s’écrit, se tamponne et se déchire au fil de la page. Par Studio Bonsite.">
+<meta property="og:image" content="https://www.studiobon.site/le-bon/assets/og.jpg">
+<link rel="stylesheet" href="assets/marque.css">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Combien coûte un site ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Chaque projet est chiffré sur devis, gratuitement. Vous décrivez votre besoin, je vous réponds sous 48 h avec un prix ferme : le prix annoncé est celui que vous payez."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Mon site existe déjà. Faut-il tout refaire ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pas forcément. Une refonte garde vos contenus, votre nom de domaine et ce qui fonctionne, et modernise le reste : design, vitesse, affichage sur téléphone et visibilité sur Google. La migration se fait sans perte."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Mon site sera-t-il trouvé sur Google ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Chaque formule inclut le référencement Google, pensé pour les recherches locales du type « boulangerie Aix-en-Provence ». La formule Pro va plus loin avec un référencement local renforcé."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Concrètement, que fait l'intégration IA ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Un assistant sur votre site répond jour et nuit aux questions fréquentes de vos clients (horaires, tarifs, réservations) à partir de vos propres informations, et pré-trie les demandes de devis avant qu'elles vous arrivent."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Travaillez-vous seulement à Aix et à Marseille ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Je suis basé entre Aix-en-Provence et Marseille, et je travaille aussi à distance avec des commerces partout en France."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "À qui vais-je avoir affaire ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "À moi, Eliott, du premier appel à la mise en ligne. Pas de commercial, pas de sous-traitance : la personne qui vous répond est celle qui conçoit et code votre site."
+   }
+  }
+ ]
+}
+</script>
+<script>
+/* Le mode animé n'est activé que si le navigateur sait faire du WebGL et si le visiteur accepte les animations.
+   Sinon la page garde sa mise en page simple, avec les images fixes de la scène. */
+(function(h){h.className='js';if(window.WebGL2RenderingContext&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!/[?&]fixe/.test(location.search))h.className='js anime'})(document.documentElement);
+</script>
+<script data-garde>
+/* Si un script de la scène ne se charge pas (aperçu de fichiers, réseau coupé), la page passe sur sa version fixe au lieu de rester cassée. */
+(function(h){function plat(){if(/^(js|js plat|fige)$/.test(h.className))return;h.className='js'}
+addEventListener('error',function(e){if(e.target&&e.target.tagName==='SCRIPT')plat()},true);
+document.addEventListener('DOMContentLoaded',function(){if(window.THREE)return;plat();if(location.protocol!=='data:')return;
+var p=document.createElement('p');p.setAttribute('role','status');p.textContent='Aperçu simplifié, sans les animations. Ouvrez ce fichier dans Chrome pour voir la page animée.';
+p.style.cssText='position:fixed;z-index:9999;left:0;right:0;bottom:0;margin:0;padding:14px 18px;background:#111C33;color:#fff;font:600 16px/1.4 system-ui,sans-serif;text-align:center';document.body.appendChild(p)})})(document.documentElement);
+</script>
+<script defer src="js/gsap.min.js"></script>
+<script defer src="js/three.min.js"></script>
+<script defer src="assets/symbole-path.js"></script>
+<script defer src="assets/lettres.js"></script>
+<script defer src="assets/textures.js"></script>
+<script defer src="encre.js"></script>
+<script defer src="scene.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<header class="barre">
+  <a class="logo" href="#accueil" aria-label="Studio bonsite, retour en haut"><img class="logo-long" src="assets/logo-complet.svg" alt="" width="140" height="37"><img class="logo-court" src="assets/logo-symbole.svg" alt="" width="38" height="40"></a>
+  <nav aria-label="Navigation principale" id="menu">
+    <a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#methode">Méthode</a><a href="#offres">Offres</a><a href="#faq">Questions</a>
+  </nav>
+  <button class="pause" id="pause" type="button" aria-pressed="false" aria-label="Mettre les animations en pause" title="Mettre les animations en pause"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.500 5H17v14h-3.500z"/><path class="i-lire" d="M8 4.500v15l11-7.500z"/></svg></button>
+  <a class="mini" href="#contact"><svg class="mini-bon" viewBox="0 0 30 38" width="30" height="38" aria-hidden="true"><path class="mb-j" d="M7 6h22v31H7z"/><path class="mb-r" d="M4 3.500h22v31H4z"/><path class="mb-b" d="M1 1h22v31H1z"/><path class="mb-t" d="M1 1h22v5H1z"/><g class="mb-l"><path d="M4 11h15"/><path d="M4 15.500h12"/><path d="M4 20h15"/><path d="M4 24.500h10"/><path d="M12 29q2-4 3 0t5-1"/></g></svg><span class="mini-t">Demander un devis</span><span class="sr" id="miniEtat"></span></a>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span></button>
+</header>
+
+<main id="contenu" tabindex="-1">
+
+<!-- ACCUEIL -->
+<section class="acte" id="accueil" data-sol="canari"><div class="pane">
+  <img class="fixe" src="assets/fixe-accueil.webp" alt="" width="1600" height="1000" loading="lazy">
+  <div class="ac-texte">
+    <h1>Création de sites internet à Aix&#8209;en&#8209;Provence et Marseille</h1>
+    <p class="chapo">Vous remplissez le bon, je m’occupe du reste. Un site clair, rapide et trouvé sur Google, conçu par la personne qui décroche le téléphone.</p>
+    <div class="actions"><a class="bouton" href="#contact">Demander un devis</a><a class="lien" href="#realisations">Voir les réalisations</a></div>
+    <p class="faits">Page de démonstration. <a href="../index.html">Revenir au site du studio</a></p>
+  </div>
+  <button class="prise" id="priseAccueil" type="button"><span>Tirez la feuille</span></button>
+</div></section>
+
+<!-- SERVICES -->
+<section class="acte" id="services" data-sol="rose" aria-labelledby="t-services"><div class="pane">
+  <img class="fixe" src="assets/fixe-services.webp" alt="Un bon en trois exemplaires, blanc, rose et jaune : ce qui est écrit sur le premier apparaît sur les deux autres." width="1320" height="1350" loading="lazy">
+  <div class="colonne">
+    <h2 id="t-services">Et&nbsp;pour&nbsp;vous, ce&nbsp;sera&nbsp;?</h2>
+    <p class="intro">Cochez ce qu’il vous faut. Tout s’écrit sur votre bon et vous suit jusqu’au devis.</p>
+    <ul class="commande" id="commande">
+      <li class="actif"><h3>Site vitrine</h3><button type="button" class="case" aria-pressed="false" data-besoin="Créer mon premier site" aria-label="Noter « Site vitrine » sur mon bon"></button>
+        <div class="detail"><p>L’essentiel pour exister en ligne et rassurer vos clients avant même qu’ils poussent votre porte.</p><ul><li>Présentation de votre activité</li><li>Galerie photos et horaires</li><li>Formulaire de contact</li><li>Référencement Google local</li></ul></div></li>
+      <li><h3>Boutique en ligne</h3><button type="button" class="case" aria-pressed="false" data-besoin="Vendre en ligne" aria-label="Noter « Boutique en ligne » sur mon bon"></button>
+        <div class="detail"><p>Vendez vos produits 24h/24, encaissez en toute sécurité, gérez tout simplement.</p><ul><li>Catalogue produits illimité</li><li>Paiement sécurisé (CB, etc.)</li><li>Gestion des commandes</li><li>Compatible mobile</li></ul></div></li>
+      <li><h3>Refonte et SEO</h3><button type="button" class="case" aria-pressed="false" data-besoin="Refaire mon site actuel" aria-label="Noter « Refonte et SEO » sur mon bon"></button>
+        <div class="detail"><p>Votre site existe déjà mais vieillit ? Je le modernise pour qu’il attire à nouveau.</p><ul><li>Nouveau design</li><li>Vitesse et mobile optimisés</li><li>Meilleure visibilité Google</li><li>Migration sans perte</li></ul></div></li>
+      <li><h3>Intégration IA</h3><button type="button" class="case" aria-pressed="false" data-besoin="Ajouter un assistant IA" aria-label="Noter « Intégration IA » sur mon bon"></button>
+        <div class="detail"><p>Un assistant sur votre site qui répond à vos clients 24h/24 et vous libère des questions répétitives.</p><ul><li>Questions fréquentes 24h/24</li><li>Réservations et rendez-vous</li><li>Pré-tri des demandes de devis</li><li>Basé sur vos informations</li></ul></div></li>
+    </ul>
+  </div>
+</div></section>
+
+<!-- RÉALISATIONS -->
+<section class="acte" id="realisations" data-sol="papier" aria-labelledby="t-real"><div class="pane">
+  <div class="colonne">
+    <h2 id="t-real">Trois sites à&nbsp;feuilleter</h2>
+    <div class="pile" id="projets">
+      <article class="actif"><img class="fixe capture" src="../img/easyfly.webp" alt="Page d’accueil d’EasyFly, réservation de vols" width="1400" height="661" loading="lazy"><h3>EasyFly</h3><p>Compagnie aérienne fictive : moteur de recherche aller-retour, destinations populaires, interface claire et rassurante.</p><a class="bouton" href="https://easy-fly-sigma.vercel.app/" target="_blank" rel="noopener">Ouvrir EasyFly<span class="sr"> (nouvel onglet)</span></a></article>
+      <article><img class="fixe capture" src="../img/ailleurs.webp" alt="Page d’accueil d’Ailleurs, site de voyage" width="1400" height="875" loading="lazy"><h3>Ailleurs</h3><p>Site de voyage : recherche de n’importe quelle ville du monde, météo et événements en temps réel, hébergements à proximité.</p><a class="bouton" href="https://ailleurs-nu.vercel.app/" target="_blank" rel="noopener">Ouvrir Ailleurs<span class="sr"> (nouvel onglet)</span></a></article>
+      <article><img class="fixe capture" src="../img/velane.webp" alt="Page d’accueil de Vélane, une boutique en cinq styles" width="1400" height="659" loading="lazy"><h3>Vélane</h3><p>Boutique de vêtements fictive déclinée en cinq styles : coloré, épuré, couture, streetwear et vintage. Même catalogue, avec filtres, fiches produit et panier complets.</p><a class="bouton" href="../velane/index.html" target="_blank" rel="noopener">Ouvrir Vélane<span class="sr"> (nouvel onglet)</span></a></article>
+    </div>
+  </div>
+</div></section>
+
+<!-- MÉTHODE -->
+<section class="acte" id="methode" data-sol="canari" aria-labelledby="t-meth"><div class="pane">
+  <img class="fixe" src="assets/fixe-methode.webp" alt="" width="1185" height="1350" loading="lazy">
+  <div class="colonne">
+    <h2 id="t-meth">Quatre coups de tampon, et&nbsp;vous êtes en&nbsp;ligne</h2>
+    <ol class="pile" id="etapes">
+      <li class="actif"><h3>On en parle</h3><p>Un appel pour comprendre votre métier, vos clients et ce que votre site doit vous apporter. Vous recevez un devis ferme sous 48&nbsp;h.</p></li>
+      <li><h3>Je dessine</h3><p>Le devis vous va ? « Bon pour accord. » Je vous montre la maquette de votre page d’accueil. Vous réagissez, j’ajuste, jusqu’à ce qu’elle vous ressemble.</p></li>
+      <li><h3>Je construis</h3><p>Code, textes, référencement, et des tests sur ordinateur, tablette et téléphone. Un lien vous permet de suivre l’avancement.</p></li>
+      <li><h3>On met en ligne</h3><p>Le site part en ligne, je vous montre comment vous en servir, et je reste joignable pour la suite.</p></li>
+    </ol>
+  </div>
+</div></section>
+
+<!-- OFFRES -->
+<section class="acte" id="offres" data-sol="papier" aria-labelledby="t-offres"><div class="pane">
+  <div class="of-tete"><h2 id="t-offres">Un&nbsp;prix&nbsp;juste, sur&nbsp;devis</h2><p class="intro">Chaque commerce est différent, chaque devis aussi. Je vous réponds sous 48&nbsp;h avec un prix ferme, sans surprise ensuite.</p></div>
+  <div class="feuillets" id="feuillets">
+    <article class="fl fl-b"><h3>Vitrine</h3><p class="fl-p">Pour exister en ligne avec élégance.</p><ul><li>Site une page soigné</li><li>Mobile et rapide</li><li>Formulaire de contact</li><li>Référencement Google</li></ul><p class="fl-prix">Sur devis</p><a href="#contact" class="bouton choisir" data-formule="Vitrine">Demander un devis<span class="sr"> pour la formule Vitrine</span></a></article>
+    <article class="fl fl-r"><p class="conseil">Mon conseil</p><h3>Pro</h3><p class="fl-p">Le choix des commerces qui veulent se démarquer.</p><ul><li>Site multi-pages</li><li>Design entièrement sur-mesure</li><li>Galerie, avis, horaires</li><li>Référencement local renforcé</li><li>Suivi 1 mois offert</li></ul><p class="fl-prix">Sur devis</p><a href="#contact" class="bouton choisir" data-formule="Pro">Demander un devis<span class="sr"> pour la formule Pro</span></a></article>
+    <article class="fl fl-j"><h3>Boutique</h3><p class="fl-p">Pour vendre en ligne sérieusement.</p><ul><li>E-commerce complet</li><li>Paiement sécurisé</li><li>Gestion des produits</li><li>Formation incluse</li></ul><p class="fl-prix">Sur devis</p><a href="#contact" class="bouton choisir" data-formule="Boutique">Demander un devis<span class="sr"> pour la formule Boutique</span></a></article>
+  </div>
+</div></section>
+
+<!-- QUESTIONS -->
+<section class="acte long" id="faq" data-sol="rose" aria-labelledby="t-faq"><div class="pane">
+  <div class="colonne">
+    <h2 id="t-faq">Avant de vous&nbsp;décider</h2>
+    <div class="questions" id="questions">
+      <details name="faq"><summary>Combien coûte un site&nbsp;?</summary><p>Chaque projet est chiffré sur devis, gratuitement. Vous décrivez votre besoin, je vous réponds sous 48&nbsp;h avec un prix ferme : le prix annoncé est celui que vous payez.</p></details>
+      <details name="faq"><summary>Mon site existe déjà. Faut-il tout refaire&nbsp;?</summary><p>Pas forcément. Une refonte garde vos contenus, votre nom de domaine et ce qui fonctionne, et modernise le reste : design, vitesse, affichage sur téléphone et visibilité sur Google. La migration se fait sans perte.</p></details>
+      <details name="faq"><summary>Mon site sera-t-il trouvé sur Google&nbsp;?</summary><p>Chaque formule inclut le référencement Google, pensé pour les recherches locales du type « boulangerie Aix-en-Provence ». La formule Pro va plus loin avec un référencement local renforcé.</p></details>
+      <details name="faq"><summary>Concrètement, que fait l’intégration IA&nbsp;?</summary><p>Un assistant sur votre site répond jour et nuit aux questions fréquentes de vos clients (horaires, tarifs, réservations) à partir de vos propres informations, et pré-trie les demandes de devis avant qu’elles vous arrivent.</p></details>
+      <details name="faq"><summary>Travaillez-vous seulement à Aix et à Marseille&nbsp;?</summary><p>Je suis basé entre Aix-en-Provence et Marseille, et je travaille aussi à distance avec des commerces partout en France. Plus de détails : <a href="../creation-site-internet-aix-en-provence/index.html">création de site internet à Aix-en-Provence</a> et <a href="../creation-site-internet-marseille/index.html">à Marseille</a>.</p></details>
+      <details name="faq"><summary>À qui vais-je avoir affaire&nbsp;?</summary><p>À moi, Eliott, du premier appel à la mise en ligne. Pas de commercial, pas de sous-traitance : la personne qui vous répond est celle qui conçoit et code votre site.</p></details>
+    </div>
+    <p class="appel">Une autre question ? <a href="tel:+33768019719">Appelez le 07&nbsp;68&nbsp;01&nbsp;97&nbsp;19</a>, c’est moi qui décroche.</p>
+  </div>
+  <div class="ancre3d" data-ancre="faq"><img class="fixe" src="assets/fixe-faq.webp" alt="" width="900" height="1350" loading="lazy"></div>
+</div></section>
+
+<!-- CONTACT : le bon, déjà rempli -->
+<section class="acte long" id="contact" data-sol="canari" aria-labelledby="t-contact"><div class="pane">
+  <div class="ct-tete">
+    <h2 id="t-contact">Votre&nbsp;bon&nbsp;est presque&nbsp;prêt</h2>
+    <p class="intro">Essayez-le : tout s’écrit sur le carnet. C’est une démonstration, rien n’est envoyé. Pour un vrai devis, <a href="../index.html#contact">écrivez-moi ici</a>.</p>
+  </div>
+  <div class="ancre3d" data-ancre="contact"><img class="fixe" src="assets/fixe-contact.webp" alt="" width="1020" height="1350" loading="lazy">
+    <button class="prise" id="priseContact" type="button" tabindex="-1" aria-hidden="true"><span>Tirez pour envoyer</span></button></div>
+  <div class="ct-form">
+    <form id="formulaire" novalidate>
+      <input type="hidden" name="formule" id="formule">
+      <div class="fm-tete" aria-live="polite"><p id="fmEtape">Étape 1 sur 3, votre projet</p><ol class="fm-feuillets" aria-hidden="true"><li class="on"></li><li></li><li></li></ol></div>
+
+      <div class="etape active" data-titre="votre projet">
+        <p class="fm-formule" id="fmFormule" hidden></p>
+        <fieldset id="fs-besoin" aria-describedby="err-besoin"><legend>De quoi avez-vous besoin ? <span>(plusieurs choix possibles)</span></legend>
+          <div class="choix">
+            <label><input type="checkbox" name="besoin" value="Créer mon premier site"><span>Créer mon premier site</span></label>
+            <label><input type="checkbox" name="besoin" value="Refaire mon site actuel"><span>Refaire mon site actuel</span></label>
+            <label><input type="checkbox" name="besoin" value="Vendre en ligne"><span>Vendre en ligne</span></label>
+            <label><input type="checkbox" name="besoin" value="Ajouter un assistant IA"><span>Ajouter un assistant IA</span></label>
+            <label><input type="checkbox" name="besoin" value="Je ne sais pas encore"><span>Je ne sais pas encore</span></label>
+          </div><p class="err" id="err-besoin"></p></fieldset>
+        <div class="champ" id="ch-site" hidden><label for="f-site">L’adresse de votre site actuel <span>(optionnel)</span></label><input id="f-site" name="site" placeholder="www.votre-site.fr" autocomplete="url" inputmode="url"></div>
+        <div class="champ"><label for="f-activite">Votre activité <span>(optionnel)</span></label><input id="f-activite" name="activite" placeholder="Ex. : restaurant à Aix, plombier à Marseille…" maxlength="60"></div>
+      </div>
+
+      <div class="etape" data-titre="objectifs et budget">
+        <fieldset><legend>Ce que vous attendez de votre site <span>(plusieurs choix possibles)</span></legend>
+          <div class="choix">
+            <label><input type="checkbox" name="objectifs" value="Plus de clients"><span>Plus de clients</span></label>
+            <label><input type="checkbox" name="objectifs" value="Image plus moderne"><span>Une image plus moderne</span></label>
+            <label><input type="checkbox" name="objectifs" value="Être trouvé sur Google"><span>Être trouvé sur Google</span></label>
+            <label><input type="checkbox" name="objectifs" value="Vendre en ligne"><span>Vendre en ligne</span></label>
+            <label><input type="checkbox" name="objectifs" value="Réservations / RDV en ligne"><span>Réservations / RDV en ligne</span></label>
+            <label><input type="checkbox" name="objectifs" value="Gagner du temps (IA)"><span>Gagner du temps (IA)</span></label>
+          </div></fieldset>
+        <fieldset id="fs-budget" aria-describedby="err-budget"><legend>Budget envisagé</legend>
+          <div class="choix">
+            <label><input type="radio" name="budget" value="Moins de 600 €" required><span>Moins de 600&nbsp;€</span></label>
+            <label><input type="radio" name="budget" value="600 à 900 €"><span>600 à 900&nbsp;€</span></label>
+            <label><input type="radio" name="budget" value="900 à 1 300 €"><span>900 à 1&nbsp;300&nbsp;€</span></label>
+            <label><input type="radio" name="budget" value="1 300 à 2 000 €"><span>1&nbsp;300 à 2&nbsp;000&nbsp;€</span></label>
+            <label><input type="radio" name="budget" value="Plus de 2 000 €"><span>Plus de 2&nbsp;000&nbsp;€</span></label>
+            <label><input type="radio" name="budget" value="Je ne sais pas encore"><span>Je ne sais pas encore</span></label>
+          </div><p class="err" id="err-budget"></p></fieldset>
+        <p class="note">Aucune mauvaise réponse : ça m’aide à vous proposer la bonne formule, sans surprise.</p>
+      </div>
+
+      <div class="etape" data-titre="vos coordonnées">
+        <div class="duo">
+          <div class="champ"><label for="f-nom">Votre nom</label><input id="f-nom" name="nom" required autocomplete="name" placeholder="Jean Dupont" aria-describedby="err-nom" maxlength="60"><p class="err" id="err-nom"></p></div>
+          <div class="champ"><label for="f-email">Votre email</label><input id="f-email" name="email" type="email" required autocomplete="email" placeholder="jean@exemple.fr" aria-describedby="err-email"><p class="err" id="err-email"></p></div>
+        </div>
+        <div class="champ"><label for="f-tel">Votre téléphone <span>(optionnel)</span></label><input id="f-tel" name="telephone" type="tel" autocomplete="tel" placeholder="06 12 34 56 78"></div>
+        <div class="champ"><label for="f-message">Un détail à ajouter ? <span>(optionnel)</span></label><textarea id="f-message" name="message" rows="2" placeholder="J’ai un restaurant et j’aimerais un site…"></textarea></div>
+        <div class="champ signature"><p id="sigLabel">Signez votre bon <span>(optionnel)</span></p>
+          <div class="sig-zone"><canvas id="signature" width="840" height="260" aria-hidden="true"></canvas><button type="button" class="lien" id="sigEffacer">Effacer</button></div>
+          <p class="note">Au doigt ou à la souris. Au clavier, votre nom fait office de signature. Elle personnalise le bon et ne vous engage à rien.</p></div>
+      </div>
+
+      <div class="fm-nav"><button type="button" class="lien" id="fmRetour" hidden>Revenir à l’étape précédente</button><button type="button" class="bouton" id="fmSuite">Continuer</button><button type="submit" class="bouton" id="fmEnvoi" hidden>Détacher et envoyer</button></div>
+      <p class="note">Démonstration : vos réponses restent dans votre navigateur.</p>
+    </form>
+    <div class="merci" id="merci" hidden>
+      <h3 id="merciTitre" tabindex="-1">C’est noté.</h3>
+      <p class="maquette">Démonstration : rien n’a été envoyé.</p>
+      <p>Ce bon n’est pas parti. Si vous avez un vrai projet, faites-moi votre demande sur le site du studio : je vous réponds personnellement sous 48&nbsp;h.</p>
+      <div class="actions"><a class="bouton" href="../index.html#contact">Faire une vraie demande</a><button type="button" class="lien" id="garder">Garder mon exemplaire</button><button type="button" class="lien" id="encore">Remplir un autre bon</button></div>
+    </div>
+    <dl class="coord"><div><dt>Téléphone</dt><dd><a href="tel:+33768019719">07 68 01 97 19</a></dd></div><div><dt>Email</dt><dd><a href="mailto:contact@studiobon.site">contact@studiobon.site</a></dd></div><div><dt>Zone</dt><dd>Aix-en-Provence, Marseille et toute la France à distance</dd></div></dl>
+  </div>
+</div></section>
+</main>
+
+<footer class="acte" id="pied" data-sol="papier"><div class="pane">
+  <p class="geant" aria-hidden="true">BON</p>
+  <div class="pied-tete"><h2>C’est bon&nbsp;?</h2><a class="bouton" href="../index.html#contact">Demander un vrai devis</a></div>
+  <div class="pied-bas">
+    <p class="pied-coord"><a href="tel:+33768019719">07 68 01 97 19</a><a href="mailto:contact@studiobon.site">contact@studiobon.site</a></p>
+    <nav aria-label="Pied de page"><a href="../creation-site-internet-aix-en-provence/index.html">Création de site à Aix-en-Provence</a><a href="../creation-site-internet-marseille/index.html">Création de site à Marseille</a><a href="../mentions-legales.html">Mentions légales</a><a href="../confidentialite.html">Confidentialité</a></nav>
+    <p class="pied-c">© 2026 Studio bonsite. Aix-en-Provence, Marseille, partout en France.</p>
+  </div>
+</div></footer>
+
+<!-- Exemplaire à imprimer, rempli par app.js -->
+<div id="exemplaire" aria-hidden="true"></div>
+</body>
+</html>
